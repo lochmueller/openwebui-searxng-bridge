@@ -1,0 +1,16 @@
+services:
+  searxng-bridge:
+    build: .
+    image: openwebui-searxng-bridge:latest
+    container_name: searxng-bridge
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8000:8000"
+    # Put the bridge into the same network as SearXNG, Bifrost and Open WebUI:
+    # networks:
+    #   - ai
+
+# networks:
+#   ai:
+#     external: true
