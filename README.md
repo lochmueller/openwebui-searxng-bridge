@@ -39,9 +39,27 @@ Der Such-Endpunkt nimmt POST auf jedem Pfad an. So passt er, egal mit welchem Pf
 cp .env.example .env
 ```
 
+Fertiges Image aus der GitHub Container Registry nutzen:
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+Oder lokal bauen:
+
 ```bash
 docker compose up -d --build
 ```
+
+### Image
+
+GitHub Actions baut das Image automatisch für `linux/amd64` und `linux/arm64` und legt es unter `ghcr.io/lochmueller/openwebui-searxng-bridge` ab:
+
+| Auslöser | Tags |
+|---|---|
+| Push auf `main` | `latest`, `sha-<commit>` |
+| Tag `v1.2.3` | `1.2.3`, `1.2`, `sha-<commit>` |
+| Pull Request | wird nur gebaut, nicht veröffentlicht |
 
 Den Container ins gleiche Docker-Netzwerk wie Bifrost und SearXNG hängen (siehe `networks` in `docker-compose.yml`). Bifrost leitet die Suche dann an `http://searxng-bridge:8000/search` weiter.
 

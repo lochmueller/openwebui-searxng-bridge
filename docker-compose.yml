@@ -1,7 +1,8 @@
 services:
   searxng-bridge:
+    image: ghcr.io/lochmueller/openwebui-searxng-bridge:latest
+    # Build locally instead of pulling: docker compose up -d --build
     build: .
-    image: openwebui-searxng-bridge:latest
     container_name: searxng-bridge
     restart: unless-stopped
     env_file: .env
